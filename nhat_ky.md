@@ -5,6 +5,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
 | 1 | A | `6139bb0` | Hỏi trước (Manual) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ cập nhật chú thích và thân hàm `filterByStatus` ở `src/filters.js`; 3 test phần A và 4 test cũ qua; thử `node -e` với `' Done '` ra `['T3']`, không truyền/`null`/`123` trả mảng mới đủ 6 việc, dữ liệu bẩn `done: 'false'` và `done: 1` được tính là chưa xong |
+| 2 | B | `01cfb2e` | Hỏi trước (Manual) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ cập nhật chú thích và thân hàm `countOverdueByAssignee` ở `src/report.js`; 2 test phần B, 3 test phần A và 4 test cũ qua; thử `node -e` với `00:30` ngày 08/12 ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }`, ngày 01/12 ra `{}`, dữ liệu bẩn `done: 'false'`/`assignee: '  Nam  '` đúng, `now` sai ném `Thời điểm không hợp lệ` |
 
 ## Yêu cầu đã gửi
 
@@ -13,3 +14,7 @@ Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một m
 ### Lượt 1
 
 Chỉ sửa hàm `filterByStatus(tasks, status)` trong `src/filters.js`, không đụng các hàm và tệp khác. Một việc đã xong khi và chỉ khi `done === true`; mọi giá trị khác (`false`, thiếu `done`, `'false'`, `1`) là chưa xong. Chuẩn hóa `status` bằng cách bỏ khoảng trắng hai đầu và viết thường: `'all'` trả mọi việc, `'active'` trả việc chưa xong, `'done'` trả việc đã xong; giá trị khác (kể cả không truyền, `null`, số) thì lấy mọi việc và không báo lỗi. Luôn trả mảng mới, giữ nguyên thứ tự và không làm đổi danh sách hay việc truyền vào.
+
+### Lượt 2
+
+Chỉ sửa hàm `countOverdueByAssignee(tasks, now)` trong `src/report.js`, không đụng các tệp khác và không dùng thư viện ngoài. Nếu `now` không phải `Date` hợp lệ thì ném `Error('Thời điểm không hợp lệ')`. Việc quá hạn là việc chưa xong (`done !== true`) và có `due` dạng `YYYY-MM-DD` nhỏ hơn ngày của `now` theo giờ địa phương của máy (đúng hạn hôm nay chưa quá hạn; `due` rỗng/`null`/thiếu thì bỏ qua). Tên người phụ trách bỏ khoảng trắng hai đầu, nếu rỗng/`null`/thiếu thì tính là `'Chưa giao'`. Trả về đối tượng đếm số việc quá hạn của từng người có ít nhất 1 việc quá hạn (không ai thì `{}`), không sửa dữ liệu đầu vào.
