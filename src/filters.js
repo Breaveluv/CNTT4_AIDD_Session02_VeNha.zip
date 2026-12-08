@@ -8,13 +8,17 @@ function overdue(tasks, now) {
   const today = todayLocal(now);
   return tasks.filter(t => !t.done && t.due < today);
 }
-/**
- * Phần A. Lọc danh sách việc theo trạng thái.
- * @param {Array} tasks danh sách việc
- * @param {string} status 'all', 'active' hoặc 'done'
- * @returns {Array} danh sách việc sau khi lọc
- */
+// Phần A. Lọc danh sách việc theo trạng thái.
+// Đầu vào: tasks (danh sách việc), status ('all', 'active' hoặc 'done').
+// Đầu ra: mảng mới chứa các việc sau khi lọc.
 function filterByStatus(tasks, status) {
-  throw new Error('Chưa làm');
+  const normalized = typeof status === 'string' ? status.trim().toLowerCase() : 'all';
+  if (normalized === 'done') {
+    return tasks.filter(t => t.done === true);
+  }
+  if (normalized === 'active') {
+    return tasks.filter(t => t.done !== true);
+  }
+  return tasks.slice();
 }
 module.exports = { todayLocal, overdue, filterByStatus };
